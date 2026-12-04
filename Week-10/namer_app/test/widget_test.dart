@@ -9,10 +9,11 @@ void main() {
     expect(find.byType(BigCard), findsOneWidget);
     expect(find.text('Next'), findsOneWidget);
 
+    expect(find.byType(NavigationRail), findsOneWidget);
     expect(find.byIcon(Icons.favorite_border), findsOneWidget);
     await tester.tap(find.text('Like'));
     await tester.pump();
-    expect(find.byIcon(Icons.favorite), findsOneWidget);
+    expect(find.byIcon(Icons.favorite), findsNWidgets(2)); // rail icon + Like icon
 
     await tester.tap(find.text('Next'));
     await tester.pump();
