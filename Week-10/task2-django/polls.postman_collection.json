@@ -1,0 +1,68 @@
+{
+  "info": {
+    "name": "EE471 Week 10 - Django Polls",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000" },
+    { "key": "questionId", "value": "1" },
+    { "key": "choiceId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Polls index",
+      "request": { "method": "GET", "url": "{{baseUrl}}/polls/" }
+    },
+    {
+      "name": "Question detail",
+      "request": { "method": "GET", "url": "{{baseUrl}}/polls/{{questionId}}/" }
+    },
+    {
+      "name": "Question results",
+      "request": { "method": "GET", "url": "{{baseUrl}}/polls/{{questionId}}/results/" }
+    },
+    {
+      "name": "Missing question (404)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/polls/999/" }
+    },
+    {
+      "name": "Get CSRF cookie (run before Vote)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const token = pm.cookies.get('csrftoken');",
+              "pm.collectionVariables.set('csrftoken', token);",
+              "pm.test('csrftoken cookie received', () => pm.expect(token).to.be.a('string'));"
+            ]
+          }
+        }
+      ],
+      "request": { "method": "GET", "url": "{{baseUrl}}/polls/{{questionId}}/" }
+    },
+    {
+      "name": "Vote",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-CSRFToken", "value": "{{csrftoken}}" },
+          { "key": "Referer", "value": "{{baseUrl}}/polls/{{questionId}}/" }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [{ "key": "choice", "value": "{{choiceId}}" }]
+        },
+        "url": "{{baseUrl}}/polls/{{questionId}}/vote/"
+      }
+    },
+    {
+      "name": "Static stylesheet",
+      "request": { "method": "GET", "url": "{{baseUrl}}/static/polls/style.css" }
+    },
+    {
+      "name": "Admin login page",
+      "request": { "method": "GET", "url": "{{baseUrl}}/admin/login/" }
+    }
+  ]
+}
